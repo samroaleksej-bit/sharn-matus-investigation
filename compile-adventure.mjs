@@ -83,6 +83,7 @@ async function checkAsset(path) {
 for (const scene of adventure.scenes) {
   const level = scene.levels.find(level => level._id === scene.initialLevel);
   await checkAsset(level.background.src);
+  await checkAsset(scene.thumb);
   const linkedJournal = adventure.journal.find(entry => entry._id === scene.journal);
   if (!linkedJournal?.pages.some(page => page._id === scene.journalEntryPage)) throw new Error(scene.name);
   for (const note of scene.notes) {
@@ -96,7 +97,16 @@ for (const entry of adventure.journal) {
   if (entry.ownership.default !== 0) throw new Error(entry.name);
 }
 
-const [, , target] = process.argv;
-if (!target) throw new Error("Specify the compendium JSON target directory.");
+const [, , target, sceneTarget] = process.argv;
+if (!target || !sceneTarget) throw new Error("Specify both compendium JSON target directories.");
 await mkdir(target, { recursive: true });
 await writeFile(`${target}/sharn.json`, JSON.stringify(adventure, null, 2), "utf8");
+await mkdir(sceneTarget, { recursive: true });
+for (const scene of adventure.scenes) {
+  const record = {
+    ...scene, _key: `!scenes!${scene._id}`,
+    folder: null, journal: null, journalEntryPage: null, notes: []
+  };
+  for (const level of record.levels) level._key = `!scenes.levels!${scene._id}.${level._id}`;
+  await writeFile(`${sceneTarget}/${scene._id}.json`, JSON.stringify(record, null, 2), "utf8");
+}
