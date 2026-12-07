@@ -1,3 +1,6 @@
 /art-src/
 /build.py
 /__pycache__/
+/packs/*/LOCK
+/packs/*/LOG
+/packs/*/LOG.old

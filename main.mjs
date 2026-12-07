@@ -135,9 +135,14 @@ async function createMaterial() {
     await getOrCreate(game.scenes, Scene, `scene-${source.key}`, {
       name: source.name, folder: folders.Scene.id, navigation: false, sort: (index + 1) * 1000,
       width: source.width, height: source.height, padding: 0,
-      background: { src: `${ROOT}/maps/${source.key}.webp` },
+      initialLevel: "sharnGroundLevel",
+      levels: [{
+        _id: "sharnGroundLevel", name: "Основной уровень",
+        elevation: { bottom: 0, top: 20 },
+        background: { src: `${ROOT}/maps/${source.key}.webp` }
+      }],
       grid: { type: 1, size: 80, distance: 5, units: "ft", alpha: 0.2 },
-      tokenVision: false, fogExploration: false,
+      tokenVision: false, fog: { mode: 0 },
       journal: guide.id, journalEntryPage: journalPage?.id, notes
     });
   }

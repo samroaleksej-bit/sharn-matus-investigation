@@ -2,12 +2,21 @@
   "id": "sharn-matus-investigation",
   "title": "Шарн · Матус и след Последней войны",
   "description": "Семь карт Шарна, сцены расследования, журналы ведущего и игроков, иллюстрированные улики и актёры D&D 5e.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "url": "https://github.com/samroaleksej-bit/sharn-matus-investigation",
   "manifest": "https://github.com/samroaleksej-bit/sharn-matus-investigation/releases/latest/download/module.json",
-  "download": "https://github.com/samroaleksej-bit/sharn-matus-investigation/releases/download/v1.0.0/sharn-matus-investigation.zip",
-  "compatibility": { "minimum": "13" },
+  "download": "https://github.com/samroaleksej-bit/sharn-matus-investigation/releases/download/v1.1.0/sharn-matus-investigation.zip",
+  "compatibility": { "minimum": "14.369" },
   "authors": [{ "name": "Комплект ведущего" }],
-  "esmodules": ["main.mjs"],
+  "packs": [
+    {
+      "name": "sharn",
+      "label": "Шарн · Матус и след Последней войны",
+      "path": "packs/sharn",
+      "type": "Adventure",
+      "system": "dnd5e",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    }
+  ],
   "relationships": { "systems": [{ "id": "dnd5e", "type": "system" }] }
 }
