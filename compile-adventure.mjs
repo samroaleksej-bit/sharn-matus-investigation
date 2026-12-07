@@ -7,6 +7,8 @@ const local = path => new URL(path, import.meta.url);
 const data = JSON.parse(await readFile(local("./content.json"), "utf8"));
 const stableId = key => createHash("sha256").update(key).digest("hex").slice(0, 16);
 const moduleId = "sharn-matus-investigation";
+// V14 runs migrateLevels for unknown core versions, replacing existing levels.
+const stats = { coreVersion: "14.369", systemId: "dnd5e", systemVersion: null };
 const mod = {};
 const fields = { actors: "Actor", scenes: "Scene", journal: "JournalEntry", folders: "Folder" };
 const world = Object.fromEntries(Object.keys(fields).map(key => [key, []]));
@@ -55,6 +57,7 @@ await mod.api.importContent();
 
 function toPackRecord(document) {
   const { id, uuid, getFlag, ...source } = document;
+  source._stats = { ...stats };
   if (source.pages) source.pages = source.pages.map(({ id: _idAlias, ...page }) => page);
   if (source.notes) source.notes = source.notes.map((note, index) => ({
     ...note, _id: stableId(`${id}/note/${index}`), levels: [source.initialLevel]
@@ -69,6 +72,7 @@ const adventure = {
   _key: `!adventures!${stableId("adventure")}`,
   _id: stableId("adventure"),
   name: "Шарн · Матус и след Последней войны",
+  _stats: { ...stats },
   img: `modules/${moduleId}/maps/roof.webp`,
   description: "<p>Приключение для D&D 5e с семью сценами и расследованием дела 17-Б. Импортируйте все категории, чтобы сохранить связи между сценами, актёрами и журналами.</p>",
   ...Object.fromEntries(Object.entries(world).map(([key, value]) => [key, value.map(toPackRecord)]))
